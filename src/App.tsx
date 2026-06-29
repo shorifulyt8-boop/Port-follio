@@ -292,15 +292,6 @@ export default function App() {
                     <label className="block font-mono text-[9px] uppercase text-slate-400 tracking-wider font-semibold">
                       Terminal Passcode
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => setShowHint(!showHint)}
-                      className="text-[10px] font-mono text-slate-500 hover:text-cyan-400 flex items-center gap-1 transition-colors cursor-pointer"
-                      title="Toggle passcode hint"
-                    >
-                      <HelpCircle size={11} />
-                      {showHint ? 'Hide Hint' : 'Show Hint'}
-                    </button>
                   </div>
                   
                   <div className="relative">
@@ -322,16 +313,6 @@ export default function App() {
                       {showPasscode ? <EyeOff size={14} /> : <Eye size={14} />}
                     </button>
                   </div>
-
-                  {showHint && (
-                    <motion.span
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="block text-[10px] text-slate-500 font-mono mt-1.5 text-center bg-slate-900/50 p-1.5 rounded-lg border border-slate-800"
-                    >
-                      Default passcode is: <strong className="text-cyan-400 font-bold font-mono">admin</strong>
-                    </motion.span>
-                  )}
                 </div>
 
                 <div className="pt-2 space-y-2">
