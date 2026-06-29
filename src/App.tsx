@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Lock, Unlock, ShieldAlert, Sparkles, X, ChevronRight, Check } from 'lucide-react';
+import { Lock, Unlock, ShieldAlert, Sparkles, X, ChevronRight, Check, Eye, EyeOff, HelpCircle } from 'lucide-react';
 
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -33,6 +33,8 @@ export default function App() {
   const [showAdminPanel, setShowAdminPanel] = React.useState(false);
   const [passcode, setPasscode] = React.useState('');
   const [loginError, setLoginError] = React.useState('');
+  const [showPasscode, setShowPasscode] = React.useState(false);
+  const [showHint, setShowHint] = React.useState(false);
   const [projectFormTrigger, setProjectFormTrigger] = React.useState<{
     type: 'add' | 'edit';
     project?: Project | null;
@@ -62,6 +64,8 @@ export default function App() {
       // Show login dialog
       setPasscode('');
       setLoginError('');
+      setShowPasscode(false);
+      setShowHint(false);
       setShowLoginModal(true);
     }
   };
@@ -284,21 +288,50 @@ export default function App() {
                 )}
 
                 <div>
-                  <label className="block font-mono text-[9px] uppercase text-slate-400 tracking-wider font-semibold mb-1.5">
-                    Terminal Passcode
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    autoFocus
-                    value={passcode}
-                    onChange={(e) => setPasscode(e.target.value)}
-                    placeholder="Enter admin..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#1e293b]/40 border border-[#334155]/50 focus:border-cyan-400 focus:outline-none text-white text-xs font-mono text-center tracking-widest"
-                  />
-                  <span className="block text-[10px] text-slate-500 font-mono mt-1.5 text-center">
-                    Hint: Enter <strong className="text-cyan-400">admin</strong> to unlock
-                  </span>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="block font-mono text-[9px] uppercase text-slate-400 tracking-wider font-semibold">
+                      Terminal Passcode
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setShowHint(!showHint)}
+                      className="text-[10px] font-mono text-slate-500 hover:text-cyan-400 flex items-center gap-1 transition-colors cursor-pointer"
+                      title="Toggle passcode hint"
+                    >
+                      <HelpCircle size={11} />
+                      {showHint ? 'Hide Hint' : 'Show Hint'}
+                    </button>
+                  </div>
+                  
+                  <div className="relative">
+                    <input
+                      type={showPasscode ? "text" : "password"}
+                      required
+                      autoFocus
+                      value={passcode}
+                      onChange={(e) => setPasscode(e.target.value)}
+                      placeholder="Enter passcode..."
+                      className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-[#1e293b]/40 border border-[#334155]/50 focus:border-cyan-400 focus:outline-none text-white text-xs font-mono text-center tracking-widest"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPasscode(!showPasscode)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+                      title={showPasscode ? "Hide Passcode" : "Show Passcode"}
+                    >
+                      {showPasscode ? <EyeOff size={14} /> : <Eye size={14} />}
+                    </button>
+                  </div>
+
+                  {showHint && (
+                    <motion.span
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="block text-[10px] text-slate-500 font-mono mt-1.5 text-center bg-slate-900/50 p-1.5 rounded-lg border border-slate-800"
+                    >
+                      Default passcode is: <strong className="text-cyan-400 font-bold font-mono">admin</strong>
+                    </motion.span>
+                  )}
                 </div>
 
                 <div className="pt-2 space-y-2">
